@@ -7,7 +7,7 @@ body {
 
   color: #faf8f7;
   font-family: math;
-  font-size: clamp(1rem, 1.5vw + 1.5vh, 1.4rem);
+  font-size: clamp(1rem, 1.4vw + 1.4vh, 1.4rem);
 
   display: flex;
   flex-direction: column;
@@ -42,6 +42,41 @@ ul {
   padding-left: 0;
   margin: 0;
   gap: 1rem;
+}
+
+.references {
+  padding-top: 1rem;
+  border-top: 1px solid #444;
+  font-size: 0.8em;
+}
+.references ol {
+  margin: 0;
+  padding-left: 2em;
+}
+.references li::marker {
+  content: "[" counter(list-item) "] ";
+}
+.references a {
+  overflow-wrap: anywhere; /* prevents overflow on phones */
+}
+
+#copy-badge {
+  position: fixed;
+  top: calc(24px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #161614;
+  color: #aaa;
+  font-size: 0.8rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+#copy-badge.show {
+  opacity: 1;
 }
 
 /* vertical viewing */
