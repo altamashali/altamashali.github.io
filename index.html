@@ -84,25 +84,89 @@
 
     <!-- Styling -->
     <link rel="stylesheet" href="styles.css" />
+
+    <script>
+      let saved;
+      try {
+        saved = localStorage.getItem("theme");
+      } catch {}
+      const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme =
+        saved || (prefersDark ? "dark" : "light");
+    </script>
   </head>
   <body>
     <div class="header"><span class="header-icon">⏹</span> Altamash Ali</div>
     <ul>
       <li>
-        <a href="https://linkedin.com/in/altamashali" target="_blank"
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light and dark theme"
+        >
+          <svg
+            class="icon-moon"
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg
+            class="icon-sun"
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"
+            />
+          </svg>
+        </button>
+      </li>
+      <li>
+        <a
+          href="https://linkedin.com/in/altamashali"
+          data-tooltip="Connect with me"
+          target="_blank"
           >LinkedIn</a
         >
       </li>
       <li>
-        <a href="https://github.com/altamashali" target="_blank">GitHub</a>
+        <a
+          href="https://github.com/altamashali"
+          data-tooltip="View my projects"
+          target="_blank"
+          >GitHub</a
+        >
       </li>
       <li>
-        <a href="resume.pdf" target="_blank" rel="noopener noreferrer"
+        <a
+          href="resume.pdf"
+          data-tooltip="View my resume"
+          target="_blank"
+          rel="noopener noreferrer"
           >Resume</a
         >
       </li>
       <li>
-        <a href="mailto:contact@altamashali.com" id="copy-email">
+        <a
+          href="mailto:contact@altamashali.com"
+          id="copy-email"
+          data-tooltip="Click to copy email"
+        >
           <span>Email</span>
           <svg
             aria-hidden="true"
@@ -125,9 +189,11 @@
       </li>
     </ul>
     <p>
-      Altamash Ali is a software engineer and Cornell M.Eng. graduate with
-      professional experience designing and building software for Fortune 100
-      firms. His work spans various industries (banking, financial services,
+      Altamash Ali is a software engineer and Cornell M.Eng. graduate<sup
+        ><a href="#ref-1">[1]</a></sup
+      >
+      with professional experience designing and building software for Fortune
+      100 firms. His work spans various industries (banking, financial services,
       legal publishing) and domains (user experience, interface design,
       application security, high-performance computing).
     </p>
@@ -135,8 +201,9 @@
       Currently, at Gann Law, he works at the intersection of technology and
       law, developing digital solutions that enhance how legal professionals
       access and engage with research content, including in-depth analysis and
-      insights [2]. Previously at J.P. Morgan, he developed electronic trading
-      systems for pricing and structuring financial products [3].
+      insights.<sup><a href="#ref-2">[2]</a></sup> Previously at J.P. Morgan, he
+      developed electronic trading systems for pricing and structuring financial
+      products.<sup><a href="#ref-3">[3]</a></sup>
     </p>
     <p>
       Outside of work, he enjoys learning languages, photographing his travels,
@@ -160,27 +227,48 @@
       </ol>
     </footer>
     <div id="copy-badge" role="status"></div>
-  </body>
-  <script>
-    const link = document.getElementById("copy-email");
-    const badge = document.getElementById("copy-badge");
-    const email = "contact@altamashali.com";
-    let timer;
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
 
-    link.addEventListener("click", async (e) => {
-      e.preventDefault();
-      try {
-        await navigator.clipboard.writeText(email);
-        badge.textContent = "Copied";
-        badge.classList.add("show");
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          badge.classList.remove("show");
-          badge.textContent = "";
-        }, 1500);
-      } catch {
-        window.location.href = link.href; // fall back to mail app
+      function updateTooltip() {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        const text = `Switch to ${next} mode`;
+        toggle.dataset.tooltip = text;
+        toggle.setAttribute("aria-label", text);
       }
-    });
-  </script>
+
+      toggle.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem("theme", root.dataset.theme);
+        } catch {}
+        updateTooltip();
+      });
+
+      updateTooltip();
+    </script>
+    <script>
+      const link = document.getElementById("copy-email");
+      const badge = document.getElementById("copy-badge");
+      const email = "contact@altamashali.com";
+      let timer;
+
+      link.addEventListener("click", async (e) => {
+        e.preventDefault();
+        try {
+          await navigator.clipboard.writeText(email);
+          badge.textContent = "Copied";
+          badge.classList.add("show");
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            badge.classList.remove("show");
+            badge.textContent = "";
+          }, 1500);
+        } catch {
+          window.location.href = link.href; // fall back to mail app
+        }
+      });
+    </script>
+  </body>
 </html>
