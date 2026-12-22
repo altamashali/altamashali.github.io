@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --bg-color: #f7f7f5;
-  --surface-color: #ffffff;
-  --text-color: #161616;
-  --accent-color: #6a6b66;
-  --border-color: #dad9d0;
+  --bg-color: #fffbf4;
+  --surface-color: #d8cfbc;
+  --text-color: #11120d;
+  --accent-color: #565449;
+  --border-color: #d8cfbc;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg-color: #11120f;
-  --surface-color: #1c1c1a;
-  --text-color: #f5f5f0;
-  --accent-color: #a5a6a3;
-  --border-color: #2f2f2b;
+  --bg-color: #11120d;
+  --surface-color: #565449;
+  --text-color: #fffbf4;
+  --accent-color: #d8cfbc;
+  --border-color: #565449;
 }
 #theme-toggle {
   display: inline-flex;
@@ -74,11 +74,9 @@ a {
   display: inline-block;
   color: var(--accent-color);
   text-decoration: none;
-  transition: transform 0.1s ease;
   /* animation: colorChange 6s infinite; */
 }
 a:hover {
-  transform: scale(1.025);
   color: var(--text-color);
 }
 ul {
@@ -178,8 +176,6 @@ sup {
     padding-right: 10%;
   }
 }
-
-/* Unused Styles */
 
 /* @font-face {
   font-family: "Computer-Modern-Serif";
