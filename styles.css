@@ -15,16 +15,21 @@
   --border-color: #565449;
 }
 #theme-toggle {
-  display: inline-flex;
   padding: 0;
   border: 0;
   background: none;
   color: var(--accent-color);
   cursor: pointer;
-  vertical-align: middle;
-
-  position: relative;
-  top: -2px;
+  font-size: inherit;
+}
+/* icons scale with the surrounding text */
+header svg {
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.1em;
+}
+#copy-email {
+  white-space: nowrap;
 }
 #theme-toggle:hover {
   color: var(--text-color);
@@ -35,7 +40,7 @@
   display: none;
 }
 :root[data-theme="dark"] .icon-sun {
-  display: block;
+  display: inline;
 }
 body {
   margin: 0;
@@ -53,17 +58,18 @@ body {
   /* align-items: center; */
   gap: 1rem;
 }
-body > ul {
-  align-items: center;
-}
-
-body > ul > li:first-child {
+header {
   display: flex;
+  flex-wrap: wrap; /* links drop to their own row if they can't fit */
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
-.header {
-  font-size: 1.4em;
+.name {
+  font-size: 1.5em;
+  white-space: nowrap;
 }
-.header-icon {
+.name-icon {
   color: var(--accent-color);
 }
 p {
@@ -81,6 +87,7 @@ a:hover {
 }
 ul {
   display: flex;
+  align-items: baseline;
   list-style-type: none;
   padding-left: 0;
   margin: 0;
@@ -123,6 +130,7 @@ ul {
 }
 
 sup {
+  color: var(--accent-color);
   font-size: 0.65em;
   line-height: 0; /* keeps line spacing even */
 }
@@ -153,9 +161,10 @@ sup {
     visibility 0.2s;
   z-index: 1;
 }
-/* first icon: left-align so it stays on screen on phones */
+/* last icon: right-align so it stays on screen on phones */
 #theme-toggle::after {
-  left: 0;
+  left: auto;
+  right: 0;
   transform: none;
 }
 [data-tooltip]:focus-visible::after {
@@ -174,6 +183,9 @@ sup {
   body {
     padding-left: 10%;
     padding-right: 10%;
+  }
+  header {
+    flex-direction: column;
   }
 }
 
