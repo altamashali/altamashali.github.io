@@ -69,6 +69,11 @@ header {
   font-size: 1.5em;
   white-space: nowrap;
 }
+.name h1 {
+  display: inline;
+  font-size: inherit;
+  font-weight: inherit;
+}
 .name-icon {
   color: var(--accent-color);
 }
