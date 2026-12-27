@@ -84,7 +84,7 @@ p {
 a {
   display: inline-block;
   color: var(--accent-color);
-  text-decoration: none;
+  /* text-decoration: none; */
   /* animation: colorChange 6s infinite; */
 }
 a:hover {
