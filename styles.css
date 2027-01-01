@@ -29,6 +29,9 @@ header svg {
   vertical-align: -0.1em;
 }
 #copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
   white-space: nowrap;
 }
 #theme-toggle:hover {
@@ -82,37 +85,58 @@ p {
   /* text-align: center; */
 }
 a {
-  display: inline-block;
   color: var(--accent-color);
+  text-decoration: underline 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 0.2em;
   /* text-decoration: none; */
   /* animation: colorChange 6s infinite; */
 }
 a:hover {
   color: var(--text-color);
+  text-decoration-color: currentColor;
 }
 ul {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   list-style-type: none;
   padding-left: 0;
   margin: 0;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
 }
 
-.references {
+footer {
+  margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border-color);
   font-size: 0.8em;
 }
-.references ol {
-  margin: 0;
-  padding-left: 2em;
+
+footer nav {
+  container-type: inline-size;
 }
-.references li::marker {
-  content: "[" counter(list-item) "] ";
+/* projects: as many columns as fit, so links that overflow drop to the next
+   line but stay aligned. Each width below is the text in that many columns
+   plus the gaps between them; update them if the links change */
+footer ul {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 2), max-content);
 }
-.references a {
-  overflow-wrap: anywhere; /* prevents overflow on phones */
+@container (width >= calc(18.5em + 2rem)) {
+  footer ul {
+    --columns: 3;
+  }
+}
+@container (width >= calc(24.2em + 3rem)) {
+  footer ul {
+    --columns: 4;
+  }
+}
+@container (width >= calc(27.2em + 4rem)) {
+  footer ul {
+    --columns: 5;
+  }
 }
 
 #copy-badge {
@@ -132,12 +156,6 @@ ul {
 }
 #copy-badge.show {
   opacity: 1;
-}
-
-sup {
-  color: var(--accent-color);
-  font-size: 0.65em;
-  line-height: 0; /* keeps line spacing even */
 }
 
 /* tooltips */
@@ -191,6 +209,14 @@ sup {
   }
   header {
     flex-direction: column;
+  }
+  /* keep the theme toggle on the same line as the links */
+  header ul {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.25rem;
+    width: 100%;
+    max-width: 19em;
   }
 }
 
